@@ -1,0 +1,3 @@
+# Local Hugging Face replacement token; never commit credentials.
+transformersCourse/.huggingface-token
+transformersCourse/modelCheckpoints/

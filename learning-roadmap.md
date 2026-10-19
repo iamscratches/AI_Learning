@@ -59,6 +59,8 @@ Download one small Ollama model appropriate for the available hardware, then run
 - Watched the Hugging Face LLM Course introductory video.
 - Tested `transformerLibsExamples1.py` both outside and inside the course virtual environment.
 - Completed the basic Transformers examples in [transformerLibsExamples1.py](transformersCourse/transformerLibsExamples1.py) and [transformerLibsExamples2.py](transformersCourse/transformerLibsExamples2.py), using the current numbered sequence.
+- Experimented with [transformerLibsExamples3.py](transformersCourse/transformerLibsExamples3.py), using Gradio clients for the SmolLM2 decoding and beam-search visualizers.
+- Used the same script for an intrinsic-bias fill-mask experiment with controlled gendered occupation prompts and `bert-base-uncased`.
 
 #### Example index
 
@@ -132,6 +134,14 @@ python -c "import sys; print(sys.executable); print(sys.base_prefix)"
 - [Hugging Face LLM Course: How 🤗 Transformers solve tasks](https://huggingface.co/learn/llm-course/chapter1/5) — source material for the learner notes.
 - [Learner notes: Transformer Architectures](transformersCourse/transformer-architectures-notes.md) — completed summary of Hugging Face LLM Course Chapter 1, section 6.
 - [Hugging Face LLM Course: Transformer Architectures](https://huggingface.co/learn/llm-course/chapter1/6) — source material for the learner notes.
+- [Learner notes: Chapter 1 Foundations Quiz](transformersCourse/chapter1-foundations-quiz-notes.md) — completed quiz revision notes for Hugging Face LLM Course Chapter 1, section 7.
+- [Hugging Face LLM Course: Ungraded quiz](https://huggingface.co/learn/llm-course/chapter1/7) — source material for the learner notes.
+- [Learner notes: LLM Text Generation Inference](transformersCourse/llm-text-generation-inference-notes.md) — completed summary and hands-on practice notes for Hugging Face LLM Course Chapter 1, section 8.
+- [Hugging Face LLM Course: Deep dive into Text Generation Inference with LLMs](https://huggingface.co/learn/llm-course/chapter1/8) — source material for the learner notes.
+- [Learner notes: Bias and Limitations](transformersCourse/bias-and-limitations-notes.md) — completed summary and intrinsic-bias practice notes for Hugging Face LLM Course Chapter 1, section 9.
+- [Hugging Face LLM Course: Bias and limitations](https://huggingface.co/learn/llm-course/chapter1/9) — source material for the learner notes.
+- [Learner notes: Chapter 1 Summary](transformersCourse/chapter1-summary-notes.md) — completed consolidation notes for Hugging Face LLM Course Chapter 1, section 10.
+- [Hugging Face LLM Course: Summary](https://huggingface.co/learn/llm-course/chapter1/10) — source material for the learner notes.
 
 #### Current understanding and boundaries
 
@@ -142,6 +152,10 @@ python -c "import sys; print(sys.executable); print(sys.base_prefix)"
 - Completed the Chapter 1, section 4 reading on Transformer pretraining, transfer learning, attention, architecture families, and checkpoints; see the linked learner notes.
 - Completed the Chapter 1, section 5 reading on how task inputs, model architectures, task heads, and outputs fit together across language, audio, and vision; see the linked learner notes.
 - Completed the Chapter 1, section 6 reading on architecture selection and attention variants for long inputs; see the linked learner notes.
+- Completed the ungraded Chapter 1 foundations quiz; the reinforcement topics are recorded in the linked learner notes. No score was provided.
+- Completed the Chapter 1, section 8 reading and practiced decoding and beam-search visualizer calls; see the linked learner notes.
+- Completed the Chapter 1, section 9 reading and an intrinsic-bias fill-mask experiment; see the linked learner notes.
+- Completed the Chapter 1 summary section, consolidating the recorded foundations and identifying direct Transformers usage as the next learning focus.
 
 #### Dependencies and open items
 
@@ -153,6 +167,26 @@ python -c "import sys; print(sys.executable); print(sys.base_prefix)"
 #### Recommended next step
 
 Repeat one Chapter 1, section 2 example in a saved script or notebook, then document the code's purpose, its output, and the concept it demonstrates before moving to the next course section.
+
+#### Module 1.2 — Using Hugging Face Transformers
+
+**Status:** In progress
+
+**Purpose:** Move from high-level `pipeline()` calls to explicit tokenization, model execution, task heads, and postprocessing.
+
+**Confirmed learning and practice:** Completed the Chapter 2 introduction and “Behind the pipeline” reading, then reproduced the sentiment-analysis pipeline internals in [transformerLibsExamples4.py](transformersCourse/transformerLibsExamples4.py).
+
+**Source material:**
+
+- [Learner notes: Behind the Pipeline](transformersCourse/behind-the-pipeline-notes.md) — Chapter 2, sections 1–2 summary and practice record.
+- [Hugging Face LLM Course: Chapter 2 introduction](https://huggingface.co/learn/llm-course/chapter2/1)
+- [Hugging Face LLM Course: Behind the pipeline](https://huggingface.co/learn/llm-course/chapter2/2)
+- [Learner notes: Models and Tokenization](transformersCourse/models-and-tokenization-notes.md) — Chapter 2, section 3 summary and practice record.
+- [Hugging Face LLM Course: Models](https://huggingface.co/learn/llm-course/chapter2/3)
+
+**Current learning position:** Can explain and exercise the four pipeline phases, load or save checkpoints, and prepare BERT-compatible tokenized batches with padding and truncation.
+
+**Recommended next step:** Continue with the course’s model and tokenizer sections, focusing on configuration, checkpoints, and how tokenization choices affect inputs.
 
 ### Upcoming Sequence
 
