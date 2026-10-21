@@ -170,7 +170,7 @@ Repeat one Chapter 1, section 2 example in a saved script or notebook, then docu
 
 #### Module 1.2 — Using Hugging Face Transformers
 
-**Status:** In progress
+**Status:** In progress — Chapter 2 basic usage and end-of-chapter quiz complete
 
 **Purpose:** Move from high-level `pipeline()` calls to explicit tokenization, model execution, task heads, and postprocessing.
 
@@ -183,10 +183,21 @@ Repeat one Chapter 1, section 2 example in a saved script or notebook, then docu
 - [Hugging Face LLM Course: Behind the pipeline](https://huggingface.co/learn/llm-course/chapter2/2)
 - [Learner notes: Models and Tokenization](transformersCourse/models-and-tokenization-notes.md) — Chapter 2, section 3 summary and practice record.
 - [Hugging Face LLM Course: Models](https://huggingface.co/learn/llm-course/chapter2/3)
+- [Learner notes: Tokenizers](transformersCourse/tokenizers-notes.md) — Chapter 2, section 4 summary and practice record.
+- [Hugging Face LLM Course: Tokenizers](https://huggingface.co/learn/llm-course/chapter2/4)
+- [Learner notes: Handling Multiple Sequences](transformersCourse/handling-multiple-sequences-notes.md) — Chapter 2, section 5 summary and practice record.
+- [Hugging Face LLM Course: Handling multiple sequences](https://huggingface.co/learn/llm-course/chapter2/5)
+- [Learner notes: Putting It All Together](transformersCourse/putting-it-all-together-notes.md) — Chapter 2, section 6 summary.
+- [Hugging Face LLM Course: Putting it all together](https://huggingface.co/learn/llm-course/chapter2/6)
+- [Learner notes: Chapter 2 Completion and Deployment](transformersCourse/chapter2-completion-and-deployment-notes.md) — Chapter 2, sections 7–8 summary and practice record.
+- [Hugging Face LLM Course: Basic usage completed](https://huggingface.co/learn/llm-course/chapter2/7)
+- [Hugging Face LLM Course: Optimized Inference Deployment](https://huggingface.co/learn/llm-course/chapter2/8)
+- [Learner notes: Chapter 2 End-of-Chapter Quiz](transformersCourse/chapter2-end-of-chapter-quiz-notes.md) — completed quiz revision notes for Chapter 2, section 9.
+- [Hugging Face LLM Course: End-of-chapter quiz](https://huggingface.co/learn/llm-course/chapter2/9)
 
-**Current learning position:** Can explain and exercise the four pipeline phases, load or save checkpoints, and prepare BERT-compatible tokenized batches with padding and truncation.
+**Current learning position:** Chapter 2 basic direct-Transformers usage and its quiz are complete. Local llama.cpp direct-model generation has been practiced; TGI and vLLM are understood as deployment options but remain untested in this environment. Manual padded-batch construction remains a focused practice area.
 
-**Recommended next step:** Continue with the course’s model and tokenizer sections, focusing on configuration, checkpoints, and how tokenization choices affect inputs.
+**Recommended next step:** Complete the Chapter 2 end-of-chapter quiz, then manually run one padded mixed-length batch with its attention mask before starting fine-tuning.
 
 ### Upcoming Sequence
 

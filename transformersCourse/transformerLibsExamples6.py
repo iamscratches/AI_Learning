@@ -7,8 +7,8 @@ logging.disable_progress_bar()
 
 from transformers import AutoTokenizer
 
-# tokenizer = AutoTokenizer.from_pretrained("iamscratches/iamscratches-1")
-tokenizer = AutoTokenizer.from_pretrained("bert-base-cased")
+tokenizer = AutoTokenizer.from_pretrained("iamscratches/iamscratches-1")
+# tokenizer = AutoTokenizer.from_pretrained("bert-base-cased")
 
 encoded_input = tokenizer("Hello, I'm a single sentence!")
 # print(encoded_input)
