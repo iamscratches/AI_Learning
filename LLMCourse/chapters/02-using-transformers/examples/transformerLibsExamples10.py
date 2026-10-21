@@ -1,3 +1,4 @@
+from pathlib import Path
 from transformers.utils import logging
 logging.set_verbosity_error()
 logging.disable_progress_bar()
@@ -106,7 +107,7 @@ from llama_cpp import Llama
 
 # Load the model
 llm = Llama(
-    model_path="/Users/suvnkr/Desktop/own/AI_Learning/transformersCourse/modelCheckpoints/models/SmolLM2-1.7B-Instruct-Q4_K_M.gguf",
+    model_path=str(Path(__file__).resolve().parents[3] / "modelCheckpoints" / "models" / "SmolLM2-1.7B-Instruct-Q4_K_M.gguf"),
     verbose=False,
     n_ctx=4096,  # Context window size
     n_threads=8,  # CPU threads

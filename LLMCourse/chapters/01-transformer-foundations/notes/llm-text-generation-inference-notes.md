@@ -21,4 +21,4 @@ Track time to first token, time per output token, throughput, and VRAM. Longer c
 
 ## Hands-on practice
 
-In [transformerLibsExamples3.py](transformerLibsExamples3.py), `gradio_client.Client` was used with the SmolLM2 decoding visualizer and the beam-search visualizer. The beam-search run configured a prompt, five generated steps, four beams, length penalty `1`, and three returned sequences. No specific output result was recorded.
+In [transformerLibsExamples3.py](../examples/transformerLibsExamples3.py), `gradio_client.Client` was used with the SmolLM2 decoding visualizer and the beam-search visualizer. The beam-search run configured a prompt, five generated steps, four beams, length penalty `1`, and three returned sequences. No specific output result was recorded.

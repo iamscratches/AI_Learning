@@ -1,3 +1,4 @@
+from pathlib import Path
 from transformers.utils import logging
 logging.set_verbosity_error()
 logging.disable_progress_bar()
@@ -25,12 +26,13 @@ tokens = tokenizer("Using a Transformer network is simple")
 # Output:
 # [101, 7993, 170, 13809, 23763, 2443, 1110, 3014, 102]
 
-tokenizer.save_pretrained("/Users/suvnkr/Desktop/own/AI_Learning/transformersCourse/modelCheckpoints/BertModel")
+checkpoint_directory = Path(__file__).resolve().parents[3] / "modelCheckpoints" / "BertModel"
+tokenizer.save_pretrained(checkpoint_directory)
 
 from huggingface_hub import notebook_login
 
 notebook_login()
-tokenizer = AutoTokenizer.from_pretrained("/Users/suvnkr/Desktop/own/AI_Learning/transformersCourse/modelCheckpoints/BertModel")
+tokenizer = AutoTokenizer.from_pretrained(checkpoint_directory)
 tokenizer.push_to_hub("iamscratches-1")
 tokenizer = AutoTokenizer.from_pretrained("iamscratches/iamscratches-1")
 

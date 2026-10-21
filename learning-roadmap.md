@@ -2,6 +2,8 @@
 
 This is the maintained, sequential knowledge base for the local-first AI learning path. It records confirmed learning, practical work, resources, gaps, and recommended next steps without treating progress as a chronological log.
 
+Browse chapter recaps and practice files in the [LLM Course index](LLMCourse/README.md).
+
 ## Learning Domain: Local-First AI Engineering
 
 ### Stage 0 — Local AI Lab Setup
@@ -50,7 +52,7 @@ Download one small Ollama model appropriate for the available hardware, then run
 #### Confirmed setup and practical work
 
 - Followed the Hugging Face LLM Course setup instructions and chose a local Python environment instead of Google Colab.
-- Created the course virtual environment at `/Users/suvnkr/Desktop/own/AI_Learning/transformersCourse/.env`.
+- Created the course virtual environment at `/Users/suvnkr/Desktop/own/AI_Learning/LLMCourse/.venv`.
 - Installed the Transformers dependency with sentencepiece support using `pip install "transformers[sentencepiece]"`.
 - Installed PyTorch using `python -m pip install torch`.
 - Installed or upgraded Pillow and torchvision inside the virtual environment using `python -m pip install --upgrade Pillow torchvision`.
@@ -58,8 +60,8 @@ Download one small Ollama model appropriate for the available hardware, then run
 - Opened an interactive Python terminal and ran some examples from the Hugging Face LLM Course's Chapter 1, section 2.
 - Watched the Hugging Face LLM Course introductory video.
 - Tested `transformerLibsExamples1.py` both outside and inside the course virtual environment.
-- Completed the basic Transformers examples in [transformerLibsExamples1.py](transformersCourse/transformerLibsExamples1.py) and [transformerLibsExamples2.py](transformersCourse/transformerLibsExamples2.py), using the current numbered sequence.
-- Experimented with [transformerLibsExamples3.py](transformersCourse/transformerLibsExamples3.py), using Gradio clients for the SmolLM2 decoding and beam-search visualizers.
+- Completed the basic Transformers examples in [transformerLibsExamples1.py](LLMCourse/chapters/01-transformer-foundations/examples/transformerLibsExamples1.py) and [transformerLibsExamples2.py](LLMCourse/chapters/01-transformer-foundations/examples/transformerLibsExamples2.py), using the current numbered sequence.
+- Experimented with [transformerLibsExamples3.py](LLMCourse/chapters/01-transformer-foundations/examples/transformerLibsExamples3.py), using Gradio clients for the SmolLM2 decoding and beam-search visualizers.
 - Used the same script for an intrinsic-bias fill-mask experiment with controlled gendered occupation prompts and `bert-base-uncased`.
 
 #### Example index
@@ -97,23 +99,24 @@ Download one small Ollama model appropriate for the available hardware, then run
 
 #### Environment test and observation
 
-- With `.env` deactivated, running `python transformerLibsExamples1.py` raised `ModuleNotFoundError: No module named 'transformers'`.
-- With `.env` activated, the same script ran without error and `which python` resolved to `/Users/suvnkr/Desktop/own/AI_Learning/transformersCourse/.env/bin/python`.
+- With `.venv` deactivated, running `python transformerLibsExamples1.py` raised `ModuleNotFoundError: No module named 'transformers'`.
+- With `.venv` activated, the same script ran without error and `which python` resolved to `/Users/suvnkr/Desktop/own/AI_Learning/LLMCourse/.venv/bin/python`.
 - After deactivation, `which python` resolved to `/Users/suvnkr/.local/bin/python`.
 
-**Takeaway:** Python packages are environment-specific. Activating the course `.env` selects the interpreter that contains the installed Transformers dependencies; the separately resolved user-level Python does not have that package available.
+**Takeaway:** Python packages are environment-specific. Activating the course `.venv` selects the interpreter that contains the installed Transformers dependencies; the separately resolved user-level Python does not have that package available.
 
 #### Debugging note: repaired virtual environment
 
-The original `.env` was created from a broken or relocated `uv` Python installation (`sys.base_prefix = /install`). It could not locate Python's standard library, including `encodings`. Reinstalling Homebrew Python alone did not repair that already-created environment.
+The original `.venv` was created from a broken or relocated `uv` Python installation (`sys.base_prefix = /install`). It could not locate Python's standard library, including `encodings`. Reinstalling Homebrew Python alone did not repair that already-created environment.
 
-The environment was recreated explicitly with Homebrew Python:
+The environment was recreated explicitly with Homebrew Python. The commands below use the current course directory and environment name; run them from the repository root:
 
 ```bash
-rm -rf .env
+cd LLMCourse
+rm -rf .venv
 brew reinstall python
-"$(brew --prefix python)/bin/python3" -m venv .env
-source .env/bin/activate
+"$(brew --prefix python)/bin/python3" -m venv .venv
+source .venv/bin/activate
 python -m pip install --upgrade pip
 ```
 
@@ -128,19 +131,19 @@ python -c "import sys; print(sys.executable); print(sys.base_prefix)"
 - [Hugging Face LLM Course: setup](https://huggingface.co/learn/llm-course/chapter0/1) — local-environment setup guidance.
 - [Hugging Face LLM Course: Chapter 1, section 2](https://huggingface.co/learn/llm-course/chapter1/2) — executed example source.
 - [Hugging Face LLM Course introductory video](https://www.youtube.com/watch?v=00GKzGyWFEs) — introductory course overview.
-- [Learner notes: How Transformers Work](transformersCourse/transformers-how-they-work-notes.md) — completed summary of Hugging Face LLM Course Chapter 1, section 4.
+- [Learner notes: How Transformers Work](LLMCourse/chapters/01-transformer-foundations/notes/transformers-how-they-work-notes.md) — completed summary of Hugging Face LLM Course Chapter 1, section 4.
 - [Hugging Face LLM Course: How do Transformers work?](https://huggingface.co/learn/llm-course/chapter1/4) — source material for the learner notes.
-- [Learner notes: How Transformers Solve Tasks](transformersCourse/transformers-task-solving-notes.md) — completed summary of Hugging Face LLM Course Chapter 1, section 5.
+- [Learner notes: How Transformers Solve Tasks](LLMCourse/chapters/01-transformer-foundations/notes/transformers-task-solving-notes.md) — completed summary of Hugging Face LLM Course Chapter 1, section 5.
 - [Hugging Face LLM Course: How 🤗 Transformers solve tasks](https://huggingface.co/learn/llm-course/chapter1/5) — source material for the learner notes.
-- [Learner notes: Transformer Architectures](transformersCourse/transformer-architectures-notes.md) — completed summary of Hugging Face LLM Course Chapter 1, section 6.
+- [Learner notes: Transformer Architectures](LLMCourse/chapters/01-transformer-foundations/notes/transformer-architectures-notes.md) — completed summary of Hugging Face LLM Course Chapter 1, section 6.
 - [Hugging Face LLM Course: Transformer Architectures](https://huggingface.co/learn/llm-course/chapter1/6) — source material for the learner notes.
-- [Learner notes: Chapter 1 Foundations Quiz](transformersCourse/chapter1-foundations-quiz-notes.md) — completed quiz revision notes for Hugging Face LLM Course Chapter 1, section 7.
+- [Learner notes: Chapter 1 Foundations Quiz](LLMCourse/chapters/01-transformer-foundations/notes/chapter1-foundations-quiz-notes.md) — completed quiz revision notes for Hugging Face LLM Course Chapter 1, section 7.
 - [Hugging Face LLM Course: Ungraded quiz](https://huggingface.co/learn/llm-course/chapter1/7) — source material for the learner notes.
-- [Learner notes: LLM Text Generation Inference](transformersCourse/llm-text-generation-inference-notes.md) — completed summary and hands-on practice notes for Hugging Face LLM Course Chapter 1, section 8.
+- [Learner notes: LLM Text Generation Inference](LLMCourse/chapters/01-transformer-foundations/notes/llm-text-generation-inference-notes.md) — completed summary and hands-on practice notes for Hugging Face LLM Course Chapter 1, section 8.
 - [Hugging Face LLM Course: Deep dive into Text Generation Inference with LLMs](https://huggingface.co/learn/llm-course/chapter1/8) — source material for the learner notes.
-- [Learner notes: Bias and Limitations](transformersCourse/bias-and-limitations-notes.md) — completed summary and intrinsic-bias practice notes for Hugging Face LLM Course Chapter 1, section 9.
+- [Learner notes: Bias and Limitations](LLMCourse/chapters/01-transformer-foundations/notes/bias-and-limitations-notes.md) — completed summary and intrinsic-bias practice notes for Hugging Face LLM Course Chapter 1, section 9.
 - [Hugging Face LLM Course: Bias and limitations](https://huggingface.co/learn/llm-course/chapter1/9) — source material for the learner notes.
-- [Learner notes: Chapter 1 Summary](transformersCourse/chapter1-summary-notes.md) — completed consolidation notes for Hugging Face LLM Course Chapter 1, section 10.
+- [Learner notes: Chapter 1 Summary](LLMCourse/chapters/01-transformer-foundations/notes/chapter1-summary-notes.md) — completed consolidation notes for Hugging Face LLM Course Chapter 1, section 10.
 - [Hugging Face LLM Course: Summary](https://huggingface.co/learn/llm-course/chapter1/10) — source material for the learner notes.
 
 #### Current understanding and boundaries
@@ -174,30 +177,30 @@ Repeat one Chapter 1, section 2 example in a saved script or notebook, then docu
 
 **Purpose:** Move from high-level `pipeline()` calls to explicit tokenization, model execution, task heads, and postprocessing.
 
-**Confirmed learning and practice:** Completed the Chapter 2 introduction and “Behind the pipeline” reading, then reproduced the sentiment-analysis pipeline internals in [transformerLibsExamples4.py](transformersCourse/transformerLibsExamples4.py).
+**Confirmed learning and practice:** Completed the Chapter 2 introduction and “Behind the pipeline” reading, then reproduced the sentiment-analysis pipeline internals in [transformerLibsExamples4.py](LLMCourse/chapters/02-using-transformers/examples/transformerLibsExamples4.py).
 
 **Source material:**
 
-- [Learner notes: Behind the Pipeline](transformersCourse/behind-the-pipeline-notes.md) — Chapter 2, sections 1–2 summary and practice record.
+- [Learner notes: Behind the Pipeline](LLMCourse/chapters/02-using-transformers/notes/behind-the-pipeline-notes.md) — Chapter 2, sections 1–2 summary and practice record.
 - [Hugging Face LLM Course: Chapter 2 introduction](https://huggingface.co/learn/llm-course/chapter2/1)
 - [Hugging Face LLM Course: Behind the pipeline](https://huggingface.co/learn/llm-course/chapter2/2)
-- [Learner notes: Models and Tokenization](transformersCourse/models-and-tokenization-notes.md) — Chapter 2, section 3 summary and practice record.
+- [Learner notes: Models and Tokenization](LLMCourse/chapters/02-using-transformers/notes/models-and-tokenization-notes.md) — Chapter 2, section 3 summary and practice record.
 - [Hugging Face LLM Course: Models](https://huggingface.co/learn/llm-course/chapter2/3)
-- [Learner notes: Tokenizers](transformersCourse/tokenizers-notes.md) — Chapter 2, section 4 summary and practice record.
+- [Learner notes: Tokenizers](LLMCourse/chapters/02-using-transformers/notes/tokenizers-notes.md) — Chapter 2, section 4 summary and practice record.
 - [Hugging Face LLM Course: Tokenizers](https://huggingface.co/learn/llm-course/chapter2/4)
-- [Learner notes: Handling Multiple Sequences](transformersCourse/handling-multiple-sequences-notes.md) — Chapter 2, section 5 summary and practice record.
+- [Learner notes: Handling Multiple Sequences](LLMCourse/chapters/02-using-transformers/notes/handling-multiple-sequences-notes.md) — Chapter 2, section 5 summary and practice record.
 - [Hugging Face LLM Course: Handling multiple sequences](https://huggingface.co/learn/llm-course/chapter2/5)
-- [Learner notes: Putting It All Together](transformersCourse/putting-it-all-together-notes.md) — Chapter 2, section 6 summary.
+- [Learner notes: Putting It All Together](LLMCourse/chapters/02-using-transformers/notes/putting-it-all-together-notes.md) — Chapter 2, section 6 summary.
 - [Hugging Face LLM Course: Putting it all together](https://huggingface.co/learn/llm-course/chapter2/6)
-- [Learner notes: Chapter 2 Completion and Deployment](transformersCourse/chapter2-completion-and-deployment-notes.md) — Chapter 2, sections 7–8 summary and practice record.
+- [Learner notes: Chapter 2 Completion and Deployment](LLMCourse/chapters/02-using-transformers/notes/chapter2-completion-and-deployment-notes.md) — Chapter 2, sections 7–8 summary and practice record.
 - [Hugging Face LLM Course: Basic usage completed](https://huggingface.co/learn/llm-course/chapter2/7)
 - [Hugging Face LLM Course: Optimized Inference Deployment](https://huggingface.co/learn/llm-course/chapter2/8)
-- [Learner notes: Chapter 2 End-of-Chapter Quiz](transformersCourse/chapter2-end-of-chapter-quiz-notes.md) — completed quiz revision notes for Chapter 2, section 9.
+- [Learner notes: Chapter 2 End-of-Chapter Quiz](LLMCourse/chapters/02-using-transformers/notes/chapter2-end-of-chapter-quiz-notes.md) — completed quiz revision notes for Chapter 2, section 9.
 - [Hugging Face LLM Course: End-of-chapter quiz](https://huggingface.co/learn/llm-course/chapter2/9)
 
 **Current learning position:** Chapter 2 basic direct-Transformers usage and its quiz are complete. Local llama.cpp direct-model generation has been practiced; TGI and vLLM are understood as deployment options but remain untested in this environment. Manual padded-batch construction remains a focused practice area.
 
-**Recommended next step:** Complete the Chapter 2 end-of-chapter quiz, then manually run one padded mixed-length batch with its attention mask before starting fine-tuning.
+**Recommended next step:** Manually run one padded mixed-length batch with its attention mask before starting fine-tuning; the Chapter 2 end-of-chapter quiz is complete.
 
 ### Upcoming Sequence
 

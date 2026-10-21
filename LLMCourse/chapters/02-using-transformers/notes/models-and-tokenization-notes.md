@@ -17,6 +17,6 @@ Source: [Hugging Face LLM Course — Models](https://huggingface.co/learn/llm-co
 
 ## Hands-on practice
 
-[transformerLibsExamples5.py](transformerLibsExamples5.py) loaded `bert-base-cased` through both auto and architecture-specific model classes, saved and reloaded it locally, and contains Hub-sharing calls. [transformerLibsExamples6.py](transformerLibsExamples6.py) explored BERT encoding, decoding, paired inputs, PyTorch tensors, padding, truncation, special tokens, and passing `input_ids` to the model.
+[transformerLibsExamples5.py](../examples/transformerLibsExamples5.py) loaded `bert-base-cased` through both auto and architecture-specific model classes, saved and reloaded it locally, and contains Hub-sharing calls. [transformerLibsExamples6.py](../examples/transformerLibsExamples6.py) explored BERT encoding, decoding, paired inputs, PyTorch tensors, padding, truncation, special tokens, and passing `input_ids` to the model.
 
 No remote publishing outcome is recorded here.

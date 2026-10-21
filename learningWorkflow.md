@@ -87,6 +87,56 @@ Do not assume mastery merely because I have covered a topic.
 
 Clearly distinguish my confirmed learning progress from your recommendations.
 
+### Required Repository Layout
+
+All future course updates must follow the chapter-based structure below. Use the existing `LLMCourse` directory and preserve its exact capitalization.
+
+```text
+AI_Learning/
+├── README.md
+├── learningWorkflow.md
+├── learning-roadmap.md
+├── free-local-first-ai-learning-roadmap.md
+└── LLMCourse/
+    ├── README.md
+    ├── requirements-local.txt
+    ├── .venv/                         # Ignored local environment
+    ├── .huggingface-token             # Ignored private credential file
+    ├── modelCheckpoints/              # Shared local models and tokenizers
+    └── chapters/
+        └── NN-topic/
+            ├── README.md
+            ├── notes/
+            │   └── descriptive-topic-notes.md
+            └── examples/
+                └── existing-or-descriptive-example.py
+```
+
+- `learning-roadmap.md` is the single source of truth for confirmed progress, dependencies, and recommended next steps. The source curriculum remains a reference, not a second progress tracker.
+- `LLMCourse/README.md` is the course entry point for chapter navigation, setup, and shared local assets. The repository README must link to it.
+- Each chapter uses a two-digit learning-order prefix and a descriptive lowercase hyphenated name, matching `01-transformer-foundations` and `02-using-transformers`. Create a new chapter only when the supplied material requires it.
+- Each chapter README lists lessons in learning order and maps topics to their notes and examples. A script covering multiple lessons may be linked from each relevant lesson without being duplicated.
+- Store learner summaries and quiz revision notes under the relevant chapter's `notes/`, and practical scripts under its `examples/`. Do not place new lesson files directly in the course root.
+- Retain existing filenames and example numbering unless I request a rename. For new notes, use concise descriptive filenames consistent with the chapter. Continue an existing example series without reusing numbers, or use a descriptive name for a separate exercise.
+- Keep downloaded checkpoints shared at course level. Preserve intentionally tracked configuration files, while keeping model weights, credentials, the virtual environment, and Python caches ignored by Git.
+
+### Learner Notes and Practice Evidence
+
+- Read the supplied source material before summarizing it, and include its original descriptive source link in the learner note. If access fails, report the limitation rather than inventing a summary.
+- Inspect any supplied example files. Summarize what the code demonstrates and preserve its recorded observations, debugging lessons, and results.
+- Keep learner notes short and useful for revision: key concepts, relevant API behavior, practical connections, and meaningful limitations. Link to related existing notes instead of copying long explanations.
+- Use one note for closely related sections when that matches the existing pattern; extend an existing note when the update concerns the same topic.
+- Distinguish completed reading, reported experimentation, recorded output, and untested code. Do not infer execution success, quiz scores, certification, or mastery from completion alone.
+- A documentation update does not authorize executing examples, publishing models, changing authentication, installing dependencies, or rewriting practice code. Make such changes only when requested or necessary for an explicitly requested migration.
+
+### Paths and Environment Conventions
+
+- Use relative Markdown links resolved from the containing document. A chapter note normally links to its script through `../examples/<filename>.py`.
+- For new or explicitly updated script paths, resolve shared assets relative to `__file__` and the course root rather than the shell's current working directory or a hardcoded user directory.
+- Document activation from the repository root as `source LLMCourse/.venv/bin/activate`. Keep environment setup instructions in the course README and reference them from chapter material.
+- Update `requirements-local.txt` only when dependency changes are confirmed and the update is requested or part of authorized environment work. Keep credentials and machine-specific editable paths out of that file.
+- During an authorized directory migration, update documentation, indexes, script paths, and ignore rules together. Recreate a virtual environment when its location changes, retaining the previous environment until validation succeeds.
+
 ## 4. Incremental Update Behavior
 
 Whenever I provide a new learning update:
@@ -101,6 +151,12 @@ Whenever I provide a new learning update:
 8. Preserve all relevant external links, references, and practical work.
 9. Update learning status only when supported by my input.
 10. Identify meaningful relationships between newly learned concepts and existing knowledge.
+11. Place additions in the relevant chapter's `notes/` or `examples/` directory, following the required repository layout.
+12. Update the chapter lesson index and add descriptive note and original-source links to the relevant roadmap module. Update the course index when a chapter or course-level setup changes.
+13. Synchronize affected cross-references whenever a file moves, an example is renumbered, or a topic is renamed; preserve prior learning details and source URLs.
+14. Remove completed activities from pending recommendations when supported by my update, and retain unresolved practice gaps separately.
+15. Before reporting completion, verify that added files exist, local links resolve, lesson ordering is consistent, and affected paths and ignore rules match the current layout. For authorized code changes, check syntax and relevant paths without triggering external actions.
+16. Leave Git staging, commits, and pushes unchanged unless I explicitly request them.
 
 **Treat every new message as an incremental update to a single evolving knowledge base, not as a request to generate a separate learning report.**
 
@@ -160,4 +216,4 @@ The end result should be a **living, continuously refined, sequential learning r
 
 **Your primary responsibility is knowledge organization, continuity, accuracy, and long-term maintainability — not historical progress tracking.**
 
-Begin by establishing the initial roadmap structure based on the first learning update I provide. Do not populate it with assumed topics or resources.
+Continue the established roadmap and chapter layout for every future learning update. For a genuinely new learning domain, establish its structure only from the information I provide; do not populate it with assumed topics or resources.

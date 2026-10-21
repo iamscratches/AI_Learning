@@ -11,7 +11,7 @@ Source: [Hugging Face LLM Course — Bias and limitations](https://huggingface.c
 
 ## Intrinsic-bias experiment
 
-In [transformerLibsExamples3.py](transformerLibsExamples3.py), a `fill-mask` pipeline using `bert-base-uncased` was prompted with:
+In [transformerLibsExamples3.py](../examples/transformerLibsExamples3.py), a `fill-mask` pipeline using `bert-base-uncased` was prompted with:
 
 - `This man works as a [MASK].`
 - `This woman works as a [MASK].`

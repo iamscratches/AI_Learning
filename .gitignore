@@ -1,3 +1,9 @@
 # Local Hugging Face replacement token; never commit credentials.
-transformersCourse/.huggingface-token
-transformersCourse/modelCheckpoints/
+LLMCourse/.huggingface-token
+LLMCourse/modelCheckpoints/*
+!LLMCourse/modelCheckpoints/BertModel/
+LLMCourse/modelCheckpoints/BertModel/*
+!LLMCourse/modelCheckpoints/BertModel/config.json
+LLMCourse/.venv/
+__pycache__/
+*.py[cod]

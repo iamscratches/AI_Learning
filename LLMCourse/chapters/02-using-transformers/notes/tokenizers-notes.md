@@ -17,4 +17,4 @@ Common subword approaches include byte-level BPE (GPT-2), WordPiece (BERT), and 
 
 ## Hands-on practice
 
-[transformerLibsExamples7.py](transformerLibsExamples7.py) loaded BERT tokenizers through both `BertTokenizer` and `AutoTokenizer`, saved and reloaded a local tokenizer, and contains Hub-sharing calls. It inspected WordPiece output for “Transformer,” converted tokens to IDs, compared that with `encode()` (which includes special tokens), and decoded IDs back to text. No remote publishing outcome is recorded here.
+[transformerLibsExamples7.py](../examples/transformerLibsExamples7.py) loaded BERT tokenizers through both `BertTokenizer` and `AutoTokenizer`, saved and reloaded a local tokenizer, and contains Hub-sharing calls. It inspected WordPiece output for “Transformer,” converted tokens to IDs, compared that with `encode()` (which includes special tokens), and decoded IDs back to text. No remote publishing outcome is recorded here.

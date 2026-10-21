@@ -20,6 +20,6 @@ Temperature, top-p, and top-k shape token selection; repetition, frequency, and 
 
 ## Hands-on practice status
 
-- [transformerLibsExamples9.py](transformerLibsExamples9.py) configures TGI client usage, but is explicitly marked untested because it targets Linux with NVIDIA CUDA.
-- [transformerLibsExamples10.py](transformerLibsExamples10.py) directly loaded a local quantized SmolLM2 GGUF model with `llama-cpp-python`, used a chat-formatted prompt and generation controls, and retains a recorded output.
-- [transformerLibsExamples11.py](transformerLibsExamples11.py) configures vLLM and sampling parameters, but is explicitly marked untested because it targets Linux with NVIDIA CUDA.
+- [transformerLibsExamples9.py](../examples/transformerLibsExamples9.py) configures TGI client usage, but is explicitly marked untested because it targets Linux with NVIDIA CUDA.
+- [transformerLibsExamples10.py](../examples/transformerLibsExamples10.py) directly loaded a local quantized SmolLM2 GGUF model with `llama-cpp-python`, used a chat-formatted prompt and generation controls, and retains a recorded output.
+- [transformerLibsExamples11.py](../examples/transformerLibsExamples11.py) configures vLLM and sampling parameters, but is explicitly marked untested because it targets Linux with NVIDIA CUDA.

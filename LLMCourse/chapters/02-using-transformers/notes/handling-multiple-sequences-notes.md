@@ -16,4 +16,4 @@ Every model has a maximum supported input length. For longer text, use a model d
 
 ## Hands-on practice
 
-[transformerLibsExamples8.py](transformerLibsExamples8.py) manually tokenized a sentiment input with the DistilBERT checkpoint, observed that a one-dimensional tensor fails, added the outer batch dimension, and obtained classification logits. The script records padding, masks, and length limits as learning notes; it does not yet manually run a padded mixed-length batch with an attention mask.
+[transformerLibsExamples8.py](../examples/transformerLibsExamples8.py) manually tokenized a sentiment input with the DistilBERT checkpoint, observed that a one-dimensional tensor fails, added the outer batch dimension, and obtained classification logits. The script records padding, masks, and length limits as learning notes; it does not yet manually run a padded mixed-length batch with an attention mask.

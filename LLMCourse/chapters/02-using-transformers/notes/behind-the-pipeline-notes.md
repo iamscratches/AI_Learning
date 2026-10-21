@@ -15,4 +15,4 @@ The Transformers library provides a consistent API to load, train, and save many
 
 ## Hands-on practice
 
-[transformerLibsExamples4.py](transformerLibsExamples4.py) reproduced sentiment analysis with `distilbert-base-uncased-finetuned-sst-2-english`. It tokenized two inputs, observed base-model hidden states of shape `[2, 16, 768]`, used a sequence-classification head with logits of shape `[2, 2]`, applied softmax, and inspected the `NEGATIVE`/`POSITIVE` label mapping.
+[transformerLibsExamples4.py](../examples/transformerLibsExamples4.py) reproduced sentiment analysis with `distilbert-base-uncased-finetuned-sst-2-english`. It tokenized two inputs, observed base-model hidden states of shape `[2, 16, 768]`, used a sequence-classification head with logits of shape `[2, 2]`, applied softmax, and inspected the `NEGATIVE`/`POSITIVE` label mapping.

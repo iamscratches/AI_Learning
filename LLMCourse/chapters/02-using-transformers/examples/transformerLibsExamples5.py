@@ -1,3 +1,4 @@
+from pathlib import Path
 from transformers.utils import logging
 logging.set_verbosity_error()
 logging.disable_progress_bar()
@@ -17,7 +18,8 @@ model = BertModel.from_pretrained("bert-base-cased")
 # 1. Loading and saving:
 # Saving a model is as simple as saving a tokenizer. In fact, the models actually have the same save_pretrained() method, which saves the model’s weights and architecture configuration:
 
-model.save_pretrained("/Users/suvnkr/Desktop/own/AI_Learning/transformersCourse/modelCheckpoints/BertModel")
+checkpoint_directory = Path(__file__).resolve().parents[3] / "modelCheckpoints" / "BertModel"
+model.save_pretrained(checkpoint_directory)
 
 # This will save two files to your disk:
 # ls directory_on_my_computer         
@@ -30,13 +32,13 @@ model.save_pretrained("/Users/suvnkr/Desktop/own/AI_Learning/transformersCourse/
 # To reuse a saved model, use the from_pretrained() method again:
 from transformers import AutoModel
 
-model = AutoModel.from_pretrained("/Users/suvnkr/Desktop/own/AI_Learning/transformersCourse/modelCheckpoints/BertModel")
+model = AutoModel.from_pretrained(checkpoint_directory)
 
 # A wonderful feature of the 🤗 Transformers library is the ability to easily share models and tokenizers with the community. To do this, make sure you have an account on Hugging Face. If you’re using a notebook, you can easily log in with this:
 from huggingface_hub import notebook_login
 
 notebook_login()
-# access_token can be found in .huggingface-token
+# access_token can be found in LLMCourse/.huggingface-token
 
 # Then you can push the model to the Hub with the push_to_hub() method:
 model.push_to_hub("iamscratches-1")
