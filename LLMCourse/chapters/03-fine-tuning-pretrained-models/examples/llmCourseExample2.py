@@ -218,12 +218,12 @@ trainer = Trainer(
 trainer.train()
 # This time, it will report the validation loss and metrics at the end of each epoch on top of the training loss. Again, the exact accuracy/F1 score you reach might be a bit different from what we found, because of the random head initialization of the model, but it should be in the same ballpark.
 
-{'eval_loss': '0.3878', 'eval_accuracy': '0.8456', 'eval_f1': '0.8877', 'eval_runtime': '5.195', 'eval_samples_per_second': '78.54', 'eval_steps_per_second': '9.817', 'epoch': '1'}                                                                     
-{'loss': '0.5369', 'grad_norm': '78.57', 'learning_rate': '3.188e-05', 'epoch': '1.089'}                                    
-{'eval_loss': '0.4122', 'eval_accuracy': '0.875', 'eval_f1': '0.9113', 'eval_runtime': '4.13', 'eval_samples_per_second': '98.78', 'eval_steps_per_second': '12.35', 'epoch': '2'}                                                                       
-{'loss': '0.3215', 'grad_norm': '24.34', 'learning_rate': '1.373e-05', 'epoch': '2.179'}                                    
-{'eval_loss': '0.5688', 'eval_accuracy': '0.8676', 'eval_f1': '0.9062', 'eval_runtime': '4.151', 'eval_samples_per_second': '98.28', 'eval_steps_per_second': '12.29', 'epoch': '3'}                                                                     
-{'train_runtime': '467.3', 'train_samples_per_second': '23.55', 'train_steps_per_second': '2.947', 'train_loss': '0.3636', 'epoch': '3'}                                                                                                                 
+# {'eval_loss': '0.3878', 'eval_accuracy': '0.8456', 'eval_f1': '0.8877', 'eval_runtime': '5.195', 'eval_samples_per_second': '78.54', 'eval_steps_per_second': '9.817', 'epoch': '1'}                                                                     
+# {'loss': '0.5369', 'grad_norm': '78.57', 'learning_rate': '3.188e-05', 'epoch': '1.089'}                                    
+# {'eval_loss': '0.4122', 'eval_accuracy': '0.875', 'eval_f1': '0.9113', 'eval_runtime': '4.13', 'eval_samples_per_second': '98.78', 'eval_steps_per_second': '12.35', 'epoch': '2'}                                                                       
+# {'loss': '0.3215', 'grad_norm': '24.34', 'learning_rate': '1.373e-05', 'epoch': '2.179'}                                    
+# {'eval_loss': '0.5688', 'eval_accuracy': '0.8676', 'eval_f1': '0.9062', 'eval_runtime': '4.151', 'eval_samples_per_second': '98.28', 'eval_steps_per_second': '12.29', 'epoch': '3'}                                                                     
+# {'train_runtime': '467.3', 'train_samples_per_second': '23.55', 'train_steps_per_second': '2.947', 'train_loss': '0.3636', 'epoch': '3'}                                                                                                                 
 
 
 
