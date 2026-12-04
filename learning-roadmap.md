@@ -198,9 +198,36 @@ Repeat one Chapter 1, section 2 example in a saved script or notebook, then docu
 - [Learner notes: Chapter 2 End-of-Chapter Quiz](LLMCourse/chapters/02-using-transformers/notes/chapter2-end-of-chapter-quiz-notes.md) — completed quiz revision notes for Chapter 2, section 9.
 - [Hugging Face LLM Course: End-of-chapter quiz](https://huggingface.co/learn/llm-course/chapter2/9)
 
-**Current learning position:** Chapter 2 basic direct-Transformers usage and its quiz are complete. Local llama.cpp direct-model generation has been practiced; TGI and vLLM are understood as deployment options but remain untested in this environment. Manual padded-batch construction remains a focused practice area.
+**Current learning position:** Chapter 2 basic direct-Transformers usage and its quiz are complete. Local llama.cpp direct-model generation has been practiced; TGI and vLLM are understood as deployment options but remain untested in this environment. Dynamic padding of a mixed-length batch with an attention mask was subsequently practiced in Chapter 3; manually constructing one remains optional reinforcement.
 
-**Recommended next step:** Manually run one padded mixed-length batch with its attention mask before starting fine-tuning; the Chapter 2 end-of-chapter quiz is complete.
+**Recommended next step:** Continue Chapter 3 with learning curves; the `Trainer` and full training loop lessons are complete.
+
+#### Module 1.3 — Fine-Tuning a Pretrained Model
+
+**Status:** In progress — Chapter 3 sections 1–4 complete
+
+**Purpose:** Learn to adapt a pretrained Transformer to a specific task with task-relevant data, moving from inference to a repeatable training workflow.
+
+**Confirmed learning:** Completed the Chapter 3 introduction and data-processing lesson. The chapter frames fine-tuning around efficient Hub dataset processing, the high-level `Trainer` API, custom PyTorch training loops, distributed training with Accelerate, evaluation, and current fine-tuning practices. The stated practical target is fine-tuning BERT for text classification. Practiced loading a locally saved GLUE MRPC dataset, inspecting its schema and sample labels, batched pair tokenization with `bert-base-uncased`, and dynamic padding with `DataCollatorWithPadding` in [llmCourseExample1.py](LLMCourse/chapters/03-fine-tuning-pretrained-models/examples/llmCourseExample1.py).
+
+**Source material:**
+
+- [Learner notes: Fine-Tuning a Pretrained Model — Introduction](LLMCourse/chapters/03-fine-tuning-pretrained-models/notes/fine-tuning-introduction-notes.md)
+- [Hugging Face LLM Course: Chapter 3 introduction](https://huggingface.co/learn/llm-course/chapter3/1)
+- [Learner notes: Processing Training Data](LLMCourse/chapters/03-fine-tuning-pretrained-models/notes/processing-training-data-notes.md)
+- [Hugging Face LLM Course: Processing the data](https://huggingface.co/learn/llm-course/chapter3/2)
+- [Learner notes: Fine-Tuning with Trainer](LLMCourse/chapters/03-fine-tuning-pretrained-models/notes/trainer-fine-tuning-notes.md) — concepts and practice observations.
+- [Hugging Face LLM Course: Fine-tuning a model with the Trainer API](https://huggingface.co/learn/llm-course/chapter3/3)
+- [Learner notes: A Full Training Loop](LLMCourse/chapters/03-fine-tuning-pretrained-models/notes/full-training-loop-notes.md) — manual and Accelerate workflow and practice.
+- [Hugging Face LLM Course: A full training loop](https://huggingface.co/learn/llm-course/chapter3/4)
+
+**Current learning position:** Completed the Trainer lesson and experimented with [llmCourseExample2.py](LLMCourse/chapters/03-fine-tuning-pretrained-models/examples/llmCourseExample2.py). Its recorded three-epoch BERT run reports validation accuracy up to 0.875 and F1 up to 0.9113 at epoch 2. The current code has metric initialization commented out, so it needs restoration to reproduce evaluation.
+
+**Further practice:** Completed the full training loop reading and experimented with [llmCourseExample3.py](LLMCourse/chapters/03-fine-tuning-pretrained-models/examples/llmCourseExample3.py) and [train.py](LLMCourse/chapters/03-fine-tuning-pretrained-models/examples/train.py), covering manual PyTorch training, evaluation, and Accelerate. The files do not record a training-loop evaluation score or distributed-run result.
+
+**Gaps and dependencies:** Manual construction of a padded batch remains optional reinforcement. Advanced training configurations remain to be explored; example 2's current metric initialization needs attention before rerunning evaluation.
+
+**Recommended next step:** Read Chapter 3, section 5 on understanding learning curves.
 
 ### Upcoming Sequence
 

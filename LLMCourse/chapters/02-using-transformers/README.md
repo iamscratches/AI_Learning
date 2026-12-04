@@ -19,4 +19,4 @@ Basic usage and the end-of-chapter quiz are complete. Use this index to revisit 
 - Local generation using `llama-cpp-python` in example 10 has recorded output. Its commented server setup remains untested.
 - Examples 9 and 11 explicitly remain untested in this environment.
 - Examples 5 and 7 contain interactive login and publishing calls; syntax validation does not exercise those calls.
-- Manual verification of a padded mixed-length batch with an explicit attention mask remains a recommended exercise before fine-tuning.
+- Dynamic padding of a mixed-length batch, including its attention mask, was subsequently practiced in Chapter 3 example 1. Manually constructing such a batch remains an optional reinforcement exercise.

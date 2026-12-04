@@ -1,5 +1,7 @@
 # Local Hugging Face replacement token; never commit credentials.
 LLMCourse/.huggingface-token
+LLMCourse/results/
+LLMCourse/test-trainer/
 LLMCourse/modelCheckpoints/*
 !LLMCourse/modelCheckpoints/BertModel/
 LLMCourse/modelCheckpoints/BertModel/*
