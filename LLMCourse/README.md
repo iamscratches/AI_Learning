@@ -12,6 +12,8 @@ Future chapters follow `chapters/NN-topic/`, with `notes/`, `examples/`, and a l
 
 ## Local setup
 
+For a Windows setup, see the [step-by-step Windows guide](WINDOWS-SETUP.md).
+
 Run these commands from the repository root:
 
 ```bash
