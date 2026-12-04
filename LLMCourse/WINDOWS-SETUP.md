@@ -1,6 +1,6 @@
 # Windows setup for the LLM course
 
-These steps use PowerShell in Windows Terminal and cover the course examples through Chapter 3. They require internet access for package, model, and dataset downloads. They have not yet been tested on Windows; the existing `requirements-local.txt` is a macOS environment snapshot, not a portable requirements file.
+These steps use PowerShell in Windows Terminal and cover the course examples through Chapter 3. They require internet access for package, model, and dataset downloads. CUDA-enabled PyTorch and Accelerate have been detected on the Windows RTX 3060 desktop; the full `train2.py` training run has not yet been confirmed there. The existing `requirements-local.txt` is a macOS environment snapshot, not a portable requirements file.
 
 ## 1. Install Python
 
@@ -60,6 +60,32 @@ python -c "import torch, transformers, datasets, evaluate, accelerate; print('Py
 
 `CUDA available: False` is fine for CPU use, although training can be slow.
 
+### Optional: enable an NVIDIA GPU
+
+Run these commands in the activated project environment. First check the NVIDIA driver and the exact Python and PyTorch build:
+
+```powershell
+nvidia-smi
+python -c "import sys, torch; print('Python:', sys.executable); print('PyTorch:', torch.__version__); print('PyTorch CUDA build:', torch.version.cuda); print('CUDA available:', torch.cuda.is_available()); print('GPU:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'Not detected')"
+```
+
+If the GPU appears in `nvidia-smi` but the PyTorch CUDA build is `None`, PyTorch is CPU-only. On the RTX 3060 desktop with driver 610.88 (reporting CUDA 13.3 support), the following installs a CUDA 13.2 build. This replaces the installed PyTorch packages in the active environment:
+
+```powershell
+python -m pip uninstall -y torch torchvision torchaudio
+python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu132
+```
+
+For other machines, choose a compatible CUDA build using the [PyTorch installation selector](https://pytorch.org/get-started/locally/) and check the driver requirements. The CUDA version reported by `nvidia-smi` does not have to exactly match the PyTorch build. Prebuilt PyTorch packages normally do not require a separately installed CUDA Toolkit.
+
+Repeat the diagnostic above; it should show a CUDA build, `CUDA available: True`, and your GPU name. Confirm a GPU operation works:
+
+```powershell
+python -c "import torch; x = torch.rand(3, 3, device='cuda'); print(x); print('Device:', x.device)"
+```
+
+If CUDA is still unavailable, check that the printed Python path points to this project's `.venv`, then inspect the driver and installation output. A CUDA-enabled build with `CUDA available: False` needs further diagnosis rather than another blind reinstall.
+
 ## 5. Run a first example
 
 ```powershell
@@ -118,6 +144,46 @@ Example 4 additionally imports Weights & Biases and requests TensorBoard logging
 python -m pip install wandb tensorboard
 python LLMCourse\chapters\03-fine-tuning-pretrained-models\examples\llmCourseExample4.py
 ```
+
+### Accelerate training on one NVIDIA GPU
+
+Use the CUDA-enabled environment from section 4 and download the MRPC dataset as described above. `train2.py` resolves the dataset path relative to `LLMCourse`, so it does not require the Mac-path edit used by the older scripts. It checks CUDA availability, Accelerate's selected device, and a small GPU operation before loading the dataset or training; it exits if CUDA cannot be used.
+
+Ensure the training packages are installed, then configure Accelerate:
+
+```powershell
+python -m pip install accelerate datasets evaluate scikit-learn
+accelerate config
+```
+
+For one RTX 3060, answer the prompts as follows (the prompts shown depend on your Accelerate version):
+
+| Setting | Value |
+| --- | --- |
+| Compute environment | This machine |
+| Distributed training | No distributed training |
+| CPU only | No |
+| Torch Dynamo | No |
+| DeepSpeed, if asked | No |
+| GPU IDs, if asked | 0 or all for a single GPU |
+| Machines / processes, if asked | 1 / 1 |
+| Mixed precision | no for the first run |
+
+Inspect the configuration with `accelerate env`. On this desktop, Accelerate 1.16.0 reported `distributed_type: NO`, `use_cpu: False`, `num_processes: 1`, `gpu_ids: all`, `mixed_precision: no`, and PyTorch `2.15.0+cu132` with the RTX 3060. No distributed training is the correct choice for one GPU. See the [Accelerate launch guide](https://huggingface.co/docs/accelerate/basic_tutorials/launch).
+
+From the repository root, launch:
+
+```powershell
+accelerate launch LLMCourse\chapters\03-fine-tuning-pretrained-models\examples\train2.py
+```
+
+Or, if the terminal is already in `AI_Learning\LLMCourse`, use:
+
+```powershell
+accelerate launch chapters\03-fine-tuning-pretrained-models\examples\train2.py
+```
+
+The startup output should identify `cuda` and the RTX 3060. The script runs three training epochs, calculates MRPC accuracy and F1, and saves the model and tokenizer under `LLMCourse\modelCheckpoints\bert-mrpc-cuda`. Later successful runs save to the same directory; preserve earlier output if needed. The first run may download model and metric files. If it fails, retain the error and `accelerate env` output for troubleshooting.
 
 ## 7. Optional: local GGUF generation
 

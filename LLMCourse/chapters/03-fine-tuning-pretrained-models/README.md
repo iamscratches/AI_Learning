@@ -9,7 +9,7 @@ The introduction, data-processing, Trainer, and full training loop lessons are c
 | 3.1 Introduction | [Fine-tuning chapter overview](notes/fine-tuning-introduction-notes.md) | — |
 | 3.2 Processing the data | [Datasets, tokenization, and dynamic padding](notes/processing-training-data-notes.md) | [1: MRPC loading and dynamic padding](examples/llmCourseExample1.py) |
 | 3.3 Fine-tuning with Trainer | [Trainer and evaluation](notes/trainer-fine-tuning-notes.md) | [2: BERT training and metrics](examples/llmCourseExample2.py) |
-| 3.4 A full training loop | [Training and evaluation loops](notes/full-training-loop-notes.md) | [3: manual loop](examples/llmCourseExample3.py), [Accelerate training](examples/train.py) |
+| 3.4 A full training loop | [Training and evaluation loops](notes/full-training-loop-notes.md) | [3: manual loop](examples/llmCourseExample3.py), [Accelerate training](examples/train.py), [CUDA-required training](examples/train2.py) |
 
 ## Learning position
 
