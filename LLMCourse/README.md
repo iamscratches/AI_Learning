@@ -7,6 +7,7 @@ Use the chapter indexes to recap lessons and find their learner notes and practi
 1. [Transformer foundations](chapters/01-transformer-foundations/README.md) — pipelines, architectures, inference, bias, and revision.
 2. [Using Transformers](chapters/02-using-transformers/README.md) — models, tokenizers, batches, direct inference, and deployment options.
 3. [Fine-tuning a pretrained model](chapters/03-fine-tuning-pretrained-models/README.md) — dataset processing, training APIs, custom loops, and distributed-training foundations.
+4. [Sharing models and tokenizers](chapters/04-sharing-models-and-tokenizers/README.md) — the Hugging Face Hub and model sharing.
 
 Future chapters follow `chapters/NN-topic/`, with `notes/`, `examples/`, and a lesson index in `README.md`. Keep notes and examples linked from their chapter index and record confirmed progress in the master roadmap.
 

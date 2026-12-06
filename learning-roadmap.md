@@ -239,7 +239,20 @@ Completed the Chapter 3 end-of-chapter quiz. No score or certificate outcome was
 
 **Gaps and dependencies:** Manual construction of a padded batch remains optional reinforcement. Advanced training configurations remain to be explored; example 2's current metric initialization needs attention before rerunning evaluation.
 
-**Recommended next step:** Begin Chapter 4 on sharing models and tokenizers, while retaining the practical gaps above for reinforcement.
+**Recommended next step:** Continue Chapter 4 with using pretrained models, while retaining the practical gaps above for reinforcement.
+
+#### Module 1.4 — Sharing Models and Tokenizers
+
+**Status:** In progress — Chapter 4 introduction complete
+
+**Confirmed learning:** Read the Hugging Face Hub introduction, covering discovery and reuse of models and datasets across different domains, Git-based model repositories, and the role of sharing. No Chapter 4 publishing or repository-management exercise has been reported.
+
+**Source material:**
+
+- [Learner notes: The Hugging Face Hub](LLMCourse/chapters/04-sharing-models-and-tokenizers/notes/hugging-face-hub-notes.md)
+- [Hugging Face LLM Course: The Hugging Face Hub](https://huggingface.co/learn/llm-course/chapter4/1)
+
+**Recommended next step:** Read Chapter 4, section 2 on using pretrained models. A Hugging Face account is needed for the chapter's repository-management exercises.
 
 ### Upcoming Sequence
 
