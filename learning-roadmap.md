@@ -239,15 +239,17 @@ Completed the Chapter 3 end-of-chapter quiz. No score or certificate outcome was
 
 **Gaps and dependencies:** Manual construction of a padded batch remains optional reinforcement. Advanced training configurations remain to be explored; example 2's current metric initialization needs attention before rerunning evaluation.
 
-**Recommended next step:** Continue Chapter 4 with sharing pretrained models, while retaining the practical gaps above for reinforcement.
+**Recommended next step:** Continue Chapter 4 with model cards, while retaining the practical gaps above for reinforcement.
 
 #### Module 1.4 — Sharing Models and Tokenizers
 
-**Status:** In progress — Chapter 4 sections 1–2 complete
+**Status:** In progress — Chapter 4 sections 1–3 complete
 
 **Confirmed learning:** Read the Hugging Face Hub introduction, covering discovery and reuse of models and datasets across different domains, Git-based model repositories, and the role of sharing. No Chapter 4 publishing or repository-management exercise has been reported.
 
 Completed the pretrained-model lesson and experimented with French and romanized Bengali fill-mask pipelines and direct model loading in [llmCourseExample1.py](LLMCourse/chapters/04-sharing-models-and-tokenizers/examples/llmCourseExample1.py). Recorded predictions illustrate that model scores do not guarantee sensible completions.
+
+Completed the sharing-pretrained-models lesson, covering authentication, repository creation, uploading models and tokenizers, and Git-based workflows.
 
 **Source material:**
 
@@ -255,8 +257,10 @@ Completed the pretrained-model lesson and experimented with French and romanized
 - [Hugging Face LLM Course: The Hugging Face Hub](https://huggingface.co/learn/llm-course/chapter4/1)
 - [Learner notes: Using Pretrained Models](LLMCourse/chapters/04-sharing-models-and-tokenizers/notes/using-pretrained-models-notes.md)
 - [Hugging Face LLM Course: Using pretrained models](https://huggingface.co/learn/llm-course/chapter4/2)
+- [Learner notes: Sharing Pretrained Models](LLMCourse/chapters/04-sharing-models-and-tokenizers/notes/sharing-pretrained-models-notes.md)
+- [Hugging Face LLM Course: Sharing pretrained models](https://huggingface.co/learn/llm-course/chapter4/3)
 
-**Recommended next step:** Read Chapter 4, section 3 on sharing pretrained models. A Hugging Face account is needed for the chapter's repository-management exercises.
+**Recommended next step:** Read Chapter 4, section 4 on building a model card. A Hugging Face account is needed for repository-management exercises.
 
 ### Upcoming Sequence
 
