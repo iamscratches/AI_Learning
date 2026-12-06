@@ -200,11 +200,11 @@ Repeat one Chapter 1, section 2 example in a saved script or notebook, then docu
 
 **Current learning position:** Chapter 2 basic direct-Transformers usage and its quiz are complete. Local llama.cpp direct-model generation has been practiced; TGI and vLLM are understood as deployment options but remain untested in this environment. Dynamic padding of a mixed-length batch with an attention mask was subsequently practiced in Chapter 3; manually constructing one remains optional reinforcement.
 
-**Recommended next step:** Continue Chapter 3 with learning curves; the `Trainer` and full training loop lessons are complete.
+**Recommended next step:** Continue to Chapter 4 on sharing models and tokenizers; the Chapter 3 quiz is complete.
 
 #### Module 1.3 — Fine-Tuning a Pretrained Model
 
-**Status:** In progress — Chapter 3 sections 1–4 complete
+**Status:** Chapter 3 reading and end-of-chapter quiz complete
 
 **Purpose:** Learn to adapt a pretrained Transformer to a specific task with task-relevant data, moving from inference to a repeatable training workflow.
 
@@ -220,14 +220,26 @@ Repeat one Chapter 1, section 2 example in a saved script or notebook, then docu
 - [Hugging Face LLM Course: Fine-tuning a model with the Trainer API](https://huggingface.co/learn/llm-course/chapter3/3)
 - [Learner notes: A Full Training Loop](LLMCourse/chapters/03-fine-tuning-pretrained-models/notes/full-training-loop-notes.md) — manual and Accelerate workflow and practice.
 - [Hugging Face LLM Course: A full training loop](https://huggingface.co/learn/llm-course/chapter3/4)
+- [Learner notes: Understanding Learning Curves](LLMCourse/chapters/03-fine-tuning-pretrained-models/notes/learning-curves-notes.md) — curve interpretation and practice.
+- [Hugging Face LLM Course: Understanding Learning Curves](https://huggingface.co/learn/llm-course/chapter3/5)
+- [Learner notes: Fine-Tuning, Check!](LLMCourse/chapters/03-fine-tuning-pretrained-models/notes/fine-tuning-chapter-summary-notes.md) — chapter recap.
+- [Hugging Face LLM Course: Fine-tuning, Check!](https://huggingface.co/learn/llm-course/chapter3/6)
+- [Learner notes: Chapter 3 End-of-Chapter Quiz](LLMCourse/chapters/03-fine-tuning-pretrained-models/notes/chapter3-end-of-chapter-quiz-notes.md) — chapter revision notes.
+- [Hugging Face LLM Course: Chapter 3 end-of-chapter quiz](https://huggingface.co/learn/llm-course/chapter3/7)
 
 **Current learning position:** Completed the Trainer lesson and experimented with [llmCourseExample2.py](LLMCourse/chapters/03-fine-tuning-pretrained-models/examples/llmCourseExample2.py). Its recorded three-epoch BERT run reports validation accuracy up to 0.875 and F1 up to 0.9113 at epoch 2. The current code has metric initialization commented out, so it needs restoration to reproduce evaluation.
 
 **Further practice:** Completed the full training loop reading and experimented with [llmCourseExample3.py](LLMCourse/chapters/03-fine-tuning-pretrained-models/examples/llmCourseExample3.py) and [train.py](LLMCourse/chapters/03-fine-tuning-pretrained-models/examples/train.py), covering manual PyTorch training, evaluation, and Accelerate. The files do not record a training-loop evaluation score or distributed-run result.
 
+Completed the learning-curves reading and experimented with [llmCourseExample4.py](LLMCourse/chapters/03-fine-tuning-pretrained-models/examples/llmCourseExample4.py), which configures local TensorBoard logging and early stopping. No curve or early-stopping outcome is recorded; its current `EarlyStoppingCallback` import is missing.
+
+Completed the Chapter 3 recap, consolidating dataset preparation, Trainer and custom loops, evaluation, and training optimization concepts.
+
+Completed the Chapter 3 end-of-chapter quiz. No score or certificate outcome was provided.
+
 **Gaps and dependencies:** Manual construction of a padded batch remains optional reinforcement. Advanced training configurations remain to be explored; example 2's current metric initialization needs attention before rerunning evaluation.
 
-**Recommended next step:** Read Chapter 3, section 5 on understanding learning curves.
+**Recommended next step:** Begin Chapter 4 on sharing models and tokenizers, while retaining the practical gaps above for reinforcement.
 
 ### Upcoming Sequence
 

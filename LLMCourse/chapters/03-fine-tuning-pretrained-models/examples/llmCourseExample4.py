@@ -1,9 +1,10 @@
 from transformers import Trainer, TrainingArguments
 from datasets import load_from_disk
 from transformers import AutoTokenizer, DataCollatorWithPadding, AutoModelForSequenceClassification
-import wandb
+# import wandb
 import numpy as np
 import evaluate
+from transformers import EarlyStoppingCallback
 
 
 # python -m pip install wandb
@@ -51,7 +52,10 @@ training_args = TrainingArguments(
     num_train_epochs=3,
     per_device_train_batch_size=16,
     per_device_eval_batch_size=16,
-    report_to="tensorboard"  # Send logs to local tensorboard
+    report_to="tensorboard",  # Send logs to local tensorboard
+    load_best_model_at_end=True,
+    metric_for_best_model="f1",
+    greater_is_better=True,
 )
 
 trainer = Trainer(
@@ -62,6 +66,7 @@ trainer = Trainer(
     data_collator=data_collator,
     processing_class=tokenizer,
     compute_metrics=compute_metrics,
+    callbacks=[EarlyStoppingCallback(early_stopping_patience=3)],
 )
 
 # Train and automatically log metrics
